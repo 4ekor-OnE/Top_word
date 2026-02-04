@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Subtitle Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 YouTube Subtitle Analyzer</h1>
+            <p class="subtitle">Анализ частоты слов в субтитрах</p>
+        </header>
+
+        <div class="video-info" id="videoInfo">
+            <div class="info-item">
+                <span class="label">Видео:</span>
+                <span class="value" id="videoTitle">Не найдено</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Статус:</span>
+                <span class="value" id="status">Ожидание...</span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="settings-panel">
+                <h3>⚙️ Настройки анализа</h3>
+                
+                <div class="setting-item">
+                    <label class="switch">
+                        <input type="checkbox" id="stopWordsToggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <span id="modeLabel">Режим: без стоп-слов (рекомендуется)</span>
+                    <span class="tooltip">ℹ️
+                        <span class="tooltiptext">
+                            <strong>Без стоп-слов:</strong> показываются только значимые слова<br>
+                            <strong>Со стоп-словами:</strong> показываются все слова включая "the", "and", "is"<br>
+                            Рекомендуется использовать режим без стоп-слов
+                        </span>
+                    </span>
+                </div>
+                
+                <div class="setting-item">
+                    <label for="minWordLength">Минимальная длина слова:</label>
+                    <input type="range" id="minWordLength" min="1" max="10" value="2">
+                    <span id="minWordLengthValue">2</span> букв
+                </div>
+                
+                <div class="setting-item">
+                    <label for="minFrequency">Минимальная частота:</label>
+                    <input type="range" id="minFrequency" min="1" max="10" value="1">
+                    <span id="minFrequencyValue">1</span> раз
+                </div>
+                
+                <div class="setting-item">
+                    <label for="maxResults">Максимум результатов:</label>
+                    <select id="maxResults" class="select-small">
+                        <option value="50">50</option>
+                        <option value="100" selected>100</option>
+                        <option value="200">200</option>
+                        <option value="500">500</option>
+                        <option value="1000">1,000</option>
+                        <option value="5000">5,000</option>
+                        <option value="10000">10,000</option>
+                        <option value="50000">50,000</option>
+                        <option value="100000">100,000</option>
+                        <option value="500000">500,000</option>
+                        <option value="1000000">1,000,000</option>
+                    </select>
+                </div>
+            </div>
+            
+            <button id="analyzeBtn" class="btn btn-primary">
+                🔍 Загрузить и проанализировать
+            </button>
+        </div>
+
+        <div class="progress-container" id="progressContainer" style="display: none;">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text" id="progressText">0%</div>
+        </div>
+
+        <div class="results" id="resultsContainer" style="display: none;">
+            <div class="results-header">
+                <h2>Результаты анализа</h2>
+                <div class="stats" id="stats">
+                    <span id="totalWords">0</span> уникальных слов
+                </div>
+            </div>
+            
+            <div class="export-buttons">
+                <button id="exportCsvBtn" class="btn btn-secondary">
+                    📥 Экспорт CSV
+                </button>
+                <button id="exportTxtBtn" class="btn btn-secondary">
+                    📄 Экспорт TXT
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table class="results-table" id="resultsTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Слово</th>
+                            <th>Частота</th>
+                            <th id="percentHeader" style="display: none;">%</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="error-message" id="errorMessage" style="display: none;"></div>
+
+        <footer>
+            <p class="hint">💡 Откройте видео на YouTube и нажмите кнопку анализа</p>
+        </footer>
+    </div>
+
+    <script src="constants.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>
